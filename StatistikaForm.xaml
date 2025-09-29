@@ -1,0 +1,137 @@
+﻿<UserControl x:Class="AvioCore.StatistikaForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF"
+             Background="{StaticResource WindowBackgroundBrush}"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}">
+
+    <Grid>
+        <!-- Основная сетка: табы развернуты на всю высоту -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- если нужен заголовок, иначе убрать -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Здесь, при желании, можно разместить заголовок формы -->
+        <!--<TextBlock Grid.Row="0"
+               Text="Дашборд статистики"
+               Style="{StaticResource HeaderTextStyle}"
+               Margin="10"/>-->
+
+        <TabControl Grid.Row="1"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Stretch">
+
+            <!-- TAB 1: ОБЗОР -->
+            <TabItem Header="Обзор">
+                <!-- Скроллим только содержимое таба -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="10">
+                    <StackPanel>
+
+                        <UniformGrid Columns="3" Margin="0,0,0,20">
+                            <Border Style="{StaticResource ContainerBorderStyle}" Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Всего испытаний"
+                             Style="{StaticResource HeaderTextStyle}"/>
+                                    <TextBlock Text="{Binding TotalTests}"
+                             FontSize="24" FontWeight="Bold"
+                             HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ContainerBorderStyle}" Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Средняя нагрузка, Н"
+                             Style="{StaticResource HeaderTextStyle}"/>
+                                    <TextBlock Text="{Binding AvgLoad, StringFormat=F1}"
+                             FontSize="24" FontWeight="Bold"
+                             HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ContainerBorderStyle}" Margin="5">
+                                <StackPanel>
+                                    <TextBlock Text="Средний cost, тыс.₽"
+                             Style="{StaticResource HeaderTextStyle}"/>
+                                    <TextBlock Text="{Binding AvgCostThousand, StringFormat=F1}"
+                             FontSize="24" FontWeight="Bold"
+                             HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border Style="{StaticResource ContainerBorderStyle}" Margin="5">
+                            <StackPanel>
+                                <TextBlock Text="Распределение итоговых рейтингов"
+                           Style="{StaticResource HeaderTextStyle}"
+                           Margin="0,0,0,10"/>
+                                <lvc:PieChart Series="{Binding RatingSeries}"
+                              LegendPosition="Right"/>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- TAB 2: ПО КАТЕГОРИЯМ -->
+            <TabItem Header="По категориям">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                     Text="Средний Load и Cost по категориям"
+                     Style="{StaticResource HeaderTextStyle}"
+                     FontSize="18"
+                     Margin="0,0,0,10"/>
+
+                    <lvc:CartesianChart Grid.Row="1"
+                              Series="{Binding CategorySeries}"
+                              XAxes="{Binding CategoryXAxes}"
+                              YAxes="{Binding CategoryYAxes}"
+                              LegendPosition="Bottom"/>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 3: ПО ВРЕМЕНИ -->
+            <TabItem Header="По времени">
+                <Grid Margin="10">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0"
+                     Text="Число испытаний по месяцам"
+                     Style="{StaticResource HeaderTextStyle}"
+                     FontSize="18"
+                     Margin="0,0,0,10"/>
+
+                    <lvc:CartesianChart Grid.Row="1"
+                              Series="{Binding TimeSeries}"
+                              XAxes="{Binding TimeXAxes}"
+                              YAxes="{Binding TimeYAxes}"/>
+                </Grid>
+            </TabItem>
+
+            <!-- TAB 4: ДАННЫЕ -->
+            <TabItem Header="Данные">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto"
+                      Padding="5">
+                    <DataGrid ItemsSource="{Binding AllTests}"
+                    AutoGenerateColumns="True"
+                    CanUserSortColumns="True"
+                    IsReadOnly="True"
+                    RowBackground="White"
+                    AlternatingRowBackground="#F0F8FF"
+                    HeadersVisibility="Column"
+                    MinHeight="200"/>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</UserControl>

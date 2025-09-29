@@ -1,0 +1,94 @@
+﻿<Window x:Class="AvioCore.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="AvioCore"
+        Height="600" Width="1000"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="{StaticResource WindowBackgroundBrush}"
+        Loaded="Window_Loaded">
+    <!-- здесь подписка на Loaded -->
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="30"
+                        ResizeBorderThickness="6"
+                        GlassFrameThickness="0"
+                        UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Grid Grid.Row="0" Background="{StaticResource PrimarySkyBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="AvioCore"
+                 VerticalAlignment="Center"
+                 Margin="10,0,0,0"
+                 Foreground="White"
+                 FontSize="16"/>
+            <Button Content="X"
+              Click="Close_Click"
+              Style="{StaticResource CloseButtonStyle}"
+              shell:WindowChrome.IsHitTestVisibleInChrome="True"
+              Grid.Column="1"
+              Margin="5,0,5,0"/>
+        </Grid>
+
+        <!-- Меню -->
+        <Border Grid.Row="1"
+        Style="{StaticResource ContainerBorderStyle}"
+        Background="{StaticResource MainMenuBackgroundBrush}"
+        Padding="5">
+            <DockPanel>
+                <TextBlock Text="☰"
+               FontSize="20"
+               VerticalAlignment="Center"
+               Margin="5"
+               DockPanel.Dock="Left"/>
+                <UniformGrid x:Name="LeftMenuPanel"
+                 Columns="6"
+                 HorizontalAlignment="Stretch"
+                 VerticalAlignment="Center">
+                    <ToggleButton Tag="Главная" Content="🏠 Главная"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    IsChecked="True"
+                    Checked="MenuToggleButton_Checked"/>
+                    <ToggleButton Tag="Отчёты" Content="📊 Отчёты"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    Checked="MenuToggleButton_Checked"/>
+                    <ToggleButton Tag="Настройки" Content="⚙️ Настройки"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    Checked="MenuToggleButton_Checked"/>
+                    <ToggleButton Tag="Статистика" Content="📈 Статистика"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    Checked="MenuToggleButton_Checked"/>
+                    <ToggleButton Tag="Документация" Content="📄 Документация"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    Checked="MenuToggleButton_Checked"/>
+                    <ToggleButton Tag="Помощь" Content="❓ Помощь"
+                    Style="{StaticResource MenuToggleButtonStyle}"
+                    Checked="MenuToggleButton_Checked"/>
+                </UniformGrid>
+            </DockPanel>
+        </Border>
+
+
+        <!-- Контент-хост. ВАЖНО: закрепляем выравнивание контента -->
+        <Border Grid.Row="2"
+            Style="{StaticResource ContainerBorderStyle}"
+            Background="{StaticResource ContentBackgroundBrush}">
+            <ContentControl x:Name="RightContentHost"
+                      HorizontalContentAlignment="Stretch"
+                      VerticalContentAlignment="Stretch"/>
+        </Border>
+    </Grid>
+</Window>

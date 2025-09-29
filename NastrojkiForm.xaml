@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="AvioCore.NastrojkiForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="UserControl_Loaded"
+             Background="Transparent">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 1) Строка с ToggleButton-ами -->
+        <StackPanel Orientation="Horizontal"
+                Grid.Row="0"
+                Margin="0,0,0,10">
+            <StackPanel x:Name="spTables"
+                  Orientation="Horizontal"/>
+            <!-- Кнопка экспорта (можно убрать, если не нужна) -->
+            <Button Content="Экспорт CSV"
+              Click="BtnExportTable_Click"
+              Margin="16,0,0,0"/>
+        </StackPanel>
+
+        <!-- 2) DataGrid -->
+        <Border Grid.Row="1"
+            BorderBrush="{StaticResource BorderNavyBrush}"
+            BorderThickness="1"
+            CornerRadius="4"
+            Padding="4">
+            <DataGrid x:Name="dgTable"
+                AutoGenerateColumns="True"
+                IsReadOnly="True"/>
+        </Border>
+    </Grid>
+</UserControl>

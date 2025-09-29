@@ -1,0 +1,69 @@
+﻿<UserControl x:Class="AvioCore.PomoshForm"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource WindowBackgroundBrush}"
+             DataContext="{Binding RelativeSource={RelativeSource Self}}"
+             Padding="20">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+
+            <!-- Заголовок -->
+            <TextBlock Text="Справка и поддержка"
+                 Style="{StaticResource HeaderTextStyle}"
+                 FontSize="20"
+                 Margin="0,0,0,20"/>
+
+            <!-- Разработчик -->
+            <Border Style="{StaticResource ContainerBorderStyle}" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Разработчик" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="ООО «SoftAvia»" Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock Text="Ведущий инженер-программист: Чередайло Иван Сергеевич"
+                     Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock>
+            <Run Text="Email для обратной связи: "/>
+            <Hyperlink NavigateUri="mailto:support@aviacore.by">
+              support@softavia.ru
+            </Hyperlink>
+                    </TextBlock>
+                    <TextBlock>
+            <Run Text="Телефон: "/>
+            <Run Text="+375 29 123-45-67"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Адрес и часы работы -->
+            <Border Style="{StaticResource ContainerBorderStyle}" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="Контактный офис" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="г. Минск, ул. Держинского, д. 10, офис 205"
+                     Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock>
+            <Run Text="Часы работы: "/>
+            <Run Text="Пн–Пт 9:00–18:00"/>
+                    </TextBlock>
+                    <TextBlock>
+            <Run Text="Web-сайт: "/>
+            <Hyperlink NavigateUri="https://www.softavia.ru" RequestNavigate="Hyperlink_RequestNavigate">
+              www.softavia.ru
+            </Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Предприятие 558 АРЗ -->
+            <Border Style="{StaticResource ContainerBorderStyle}">
+                <StackPanel>
+                    <TextBlock Text="Предприятие 558 АРЗ" Style="{StaticResource HeaderTextStyle}" Margin="0,0,0,8"/>
+                    <TextBlock Text="558 Авиационный ремонтный завод" Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock Text="Телефон: +375 162 25-66-12" Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock Text="Email: info@558arz.by" Style="{StaticResource ParameterLabelStyle}"/>
+                    <TextBlock Text="Адрес: г. Барановичи, ул. 50 лет БРСМ, 15" Style="{StaticResource ParameterLabelStyle}"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

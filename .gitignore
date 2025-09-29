@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vsidx
+*.v12.suo
+*.v13.suo
+*.v14.suo
+*.v15.suo
+*.v16.suo
+*.v17.suo
+
+# ReSharper
+_ReSharper.*/
+*.[Rr]e[Ss]harper
+
+# NuGet
+packages/
+*.nupkg
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
